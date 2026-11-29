@@ -1,0 +1,1621 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Lunar Research Initiative | Lunar Quality and Decision Assurance</title>
+
+  <meta name="description" content="Lunar Research Initiative advances lunar quality systems, evidence integrity, verification, supervisory autonomy, decision assurance, and sustainable lunar infrastructure.">
+
+  <meta name="author" content="Lunar Research Initiative">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://lunarresearchinitiative.org/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lunar Research Initiative">
+  <meta property="og:description" content="Engineering the quality foundations of lunar exploration.">
+  <meta property="og:url" content="https://lunarresearchinitiative.org/">
+  <meta property="og:site_name" content="Lunar Research Initiative">
+  <meta property="og:image" content="https://lunarresearchinitiative.org/assets/img/LRI%20LOGO.jpeg">
+
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#0b1420">
+
+  <style>
+
+    /* =========================================
+       LRI DESIGN SYSTEM
+    ========================================= */
+
+    :root {
+      --navy: #0b1420;
+      --navy-light: #142334;
+      --navy-dark: #080d14;
+      --gold: #ddbb7a;
+      --gold-hover: #efd39c;
+      --white: #f1f3f6;
+      --muted: #aab8c8;
+      --border: #344354;
+      --max-width: 1320px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--navy);
+      color: var(--white);
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--gold-hover);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 5px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .container {
+      width: min(calc(100% - 80px), var(--max-width));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 20px;
+      padding: 12px 20px;
+      background: var(--gold);
+      color: var(--navy);
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* =========================================
+       HEADER AND NAVIGATION
+    ========================================= */
+
+    .site-header {
+      background: var(--navy-dark);
+      border-bottom: 1px solid rgba(221, 187, 122, 0.18);
+      position: relative;
+      z-index: 100;
+    }
+
+    .header-inner {
+      min-height: 96px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: 0.065em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.025em;
+      font-weight: 400;
+      text-transform: none;
+      margin-top: 5px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .main-nav > a,
+    .nav-dropdown > summary {
+      position: relative;
+      color: var(--white);
+      font-size: 0.92rem;
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 14px 0;
+      cursor: pointer;
+    }
+
+    .main-nav > a:hover,
+    .nav-dropdown > summary:hover {
+      color: var(--gold);
+    }
+
+    .main-nav > a[aria-current="page"] {
+      color: var(--gold);
+    }
+
+    .main-nav > a[aria-current="page"]::after {
+      position: absolute;
+      content: "";
+      bottom: 3px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown summary {
+      list-style: none;
+    }
+
+    .nav-dropdown summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .nav-dropdown summary::after {
+      content: " \25BE";
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 220px;
+      padding: 10px;
+      background: var(--navy-light);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .dropdown-menu a {
+      display: block;
+      color: var(--white);
+      font-size: 0.92rem;
+      padding: 12px 14px;
+      border-radius: 3px;
+    }
+
+    .dropdown-menu a:hover {
+      background: rgba(221, 187, 122, 0.08);
+      color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 9px 15px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       HERO SECTION
+    ========================================= */
+
+    .hero {
+      position: relative;
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: var(--navy-dark);
+      isolation: isolate;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: url("assets/img/lunar-hero.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        90deg,
+        rgba(8, 13, 20, 0.99) 0%,
+        rgba(8, 13, 20, 0.93) 28%,
+        rgba(8, 13, 20, 0.65) 55%,
+        rgba(8, 13, 20, 0.08) 100%
+      );
+    }
+
+    .hero-content {
+      padding: 95px 0;
+    }
+
+    .eyebrow {
+      display: block;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.19em;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-size: clamp(2.6rem, 5vw, 4.4rem);
+      font-weight: 650;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .hero-description {
+      max-width: 590px;
+      font-size: 1.25rem;
+      color: #d5dde7;
+      line-height: 1.65;
+      margin-bottom: 36px;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px 25px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      transition:
+        background-color 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+    }
+
+    .button-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .button-primary:hover {
+      background: var(--gold-hover);
+      border-color: var(--gold-hover);
+      color: var(--navy-dark);
+    }
+
+    .button-outline {
+      color: var(--white);
+      border-color: #8b98a8;
+      background: rgba(8, 13, 20, 0.2);
+    }
+
+    .button-outline:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* =========================================
+       MISSION SECTION
+    ========================================= */
+
+    .mission {
+      padding: 75px 0;
+      background: linear-gradient(
+        110deg,
+        var(--navy-light),
+        var(--navy)
+      );
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mission-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .mission-heading {
+      border-left: 3px solid var(--gold);
+      padding-left: 25px;
+    }
+
+    .mission-heading .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .mission h2 {
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      margin-bottom: 0;
+      font-weight: 600;
+    }
+
+    .mission-copy p {
+      color: #d2dce7;
+      font-size: 1.12rem;
+      line-height: 1.8;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    /* =========================================
+       RESEARCH SECTION
+    ========================================= */
+
+    .research {
+      padding: 85px 0 95px;
+      background: var(--navy);
+    }
+
+    .section-header {
+      margin-bottom: 38px;
+    }
+
+    .section-header .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 1.06rem;
+      margin-bottom: 0;
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .research-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 295px;
+      background: linear-gradient(
+        145deg,
+        #172638,
+        #101b29
+      );
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 30px 25px;
+      transition:
+        border-color 0.2s,
+        transform 0.2s;
+    }
+
+    .research-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .research-icon {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 24px;
+      color: var(--gold);
+    }
+
+    .research-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .research-card h3 {
+      font-size: 1.14rem;
+      line-height: 1.4;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .research-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .research-card .text-link {
+      margin-top: auto;
+      font-size: 0.9rem;
+    }
+
+    /* =========================================
+       COLLABORATION SECTION
+    ========================================= */
+
+    .collaboration {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      text-align: center;
+      padding: 95px 25px 105px;
+      background: var(--navy-light);
+      border-top: 1px solid var(--border);
+    }
+
+    .collaboration::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: url("assets/img/lunar-landscape.jpg");
+      background-size: cover;
+      background-position: center 65%;
+      background-repeat: no-repeat;
+    }
+
+    .collaboration::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 20, 32, 0.95),
+        rgba(11, 20, 32, 0.65)
+      );
+    }
+
+    .collaboration .eyebrow {
+      margin-bottom: 15px;
+    }
+
+    .collaboration h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .collaboration p {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      color: #d5dde7;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .collaboration .button-row {
+      justify-content: center;
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+
+    .site-footer {
+      padding: 55px 0 25px;
+      background: var(--navy-dark);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand img {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .footer-brand strong {
+      font-size: 0.92rem;
+      line-height: 1.4;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .footer-description {
+      max-width: 340px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+
+    .footer-column h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: var(--gold);
+    }
+
+    .footer-column a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-column a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+    }
+
+    /* =========================================
+       RESPONSIVE DESIGN
+    ========================================= */
+
+    @media (max-width: 1100px) {
+
+      .main-nav {
+        gap: 17px;
+      }
+
+      .brand-subtitle {
+        display: none;
+      }
+
+      .research-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero h1 {
+        max-width: 650px;
+      }
+
+    }
+
+    @media (max-width: 900px) {
+
+      .container {
+        width: calc(100% - 48px);
+      }
+
+      .header-inner {
+        min-height: 85px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 22px 24px;
+        background: var(--navy-dark);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+
+      .main-nav.is-open {
+        display: flex;
+      }
+
+      .main-nav > a,
+      .nav-dropdown > summary {
+        padding: 14px 0;
+        display: block;
+      }
+
+      .main-nav > a[aria-current="page"]::after {
+        display: none;
+      }
+
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        margin-bottom: 12px;
+      }
+
+      .hero {
+        min-height: 550px;
+      }
+
+      .hero::after {
+        background: linear-gradient(
+          90deg,
+          rgba(8, 13, 20, 0.97),
+          rgba(8, 13, 20, 0.45)
+        );
+      }
+
+      .hero-content {
+        padding: 75px 0;
+      }
+
+      .mission-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+    }
+
+    @media (max-width: 560px) {
+
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .header-inner {
+        gap: 12px;
+      }
+
+      .brand-logo {
+        width: 48px;
+        height: 48px;
+      }
+
+      .brand-name {
+        font-size: 0.8rem;
+      }
+
+      .brand {
+        gap: 10px;
+      }
+
+      .hero {
+        min-height: 570px;
+      }
+
+      .hero-image {
+        background-position: 70% center;
+      }
+
+      .hero h1 {
+        font-size: 2.45rem;
+      }
+
+      .hero-description {
+        font-size: 1.05rem;
+      }
+
+      .hero::after {
+        background: rgba(8, 13, 20, 0.76);
+      }
+
+      .eyebrow {
+        font-size: 0.67rem;
+        letter-spacing: 0.12em;
+      }
+
+      .button-row {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        text-align: center;
+      }
+
+      .mission,
+      .research {
+        padding: 55px 0;
+      }
+
+      .research-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .research-card {
+        min-height: auto;
+        padding: 28px;
+      }
+
+      .collaboration {
+        padding: 65px 18px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+
+      .footer-about {
+        grid-column: 1 / -1;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+    }
+
+    @media (max-width: 360px) {
+
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-name {
+        font-size: 0.72rem;
+      }
+
+      .menu-toggle {
+        padding: 8px 10px;
+        font-size: 0.85rem;
+      }
+
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+
+      .research-card:hover {
+        transform: none;
+      }
+
+    }
+
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ResearchOrganization",
+    "name": "Lunar Research Initiative",
+    "alternateName": "LRI",
+    "url": "https://lunarresearchinitiative.org/",
+    "logo": "https://lunarresearchinitiative.org/assets/img/LRI%20LOGO.jpeg",
+    "email": "rlphfgr@lunarresearchinitiative.org",
+    "foundingDate": "2025-12",
+    "founder": {
+      "@type": "Person",
+      "name": "Ralph Figueroa",
+      "jobTitle": "Founder and Principal Investigator",
+      "sameAs": [
+        "https://orcid.org/0009-0008-1143-1195",
+        "https://scholar.google.com/citations?user=cLV3IU8AAAAJ"
+      ]
+    },
+    "description": "A scientific and educational organization advancing lunar quality systems, evidence integrity, verification, decision assurance, and sustainable lunar operations.",
+    "sameAs": [
+      "https://github.com/LunarResearchInitiative",
+      "https://www.linkedin.com/newsletters/7402028860193796097/"
+    ]
+  }
+  </script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">
+    Skip to main content
+  </a>
+
+  <!-- =====================================
+       HEADER
+  ====================================== -->
+
+  <header class="site-header">
+
+    <div class="container header-inner">
+
+      <a class="brand" href="./" aria-label="Lunar Research Initiative home">
+
+        <img
+          class="brand-logo"
+          src="assets/img/LRI%20LOGO.jpeg"
+          alt="Lunar Research Initiative emblem"
+          width="66"
+          height="66"
+        >
+
+        <div class="brand-name">
+
+          Lunar Research<br>
+          Initiative
+
+          <span class="brand-subtitle">
+            Lunar Quality and Decision Assurance
+          </span>
+
+        </div>
+
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+      >
+        &#9776; Menu
+      </button>
+
+      <nav
+        class="main-nav"
+        id="main-navigation"
+        aria-label="Primary navigation"
+      >
+
+        <a href="./" aria-current="page">Home</a>
+
+        <a href="about/">About</a>
+
+        <details class="nav-dropdown">
+
+          <summary>Research</summary>
+
+          <div class="dropdown-menu">
+
+            <a href="research/">Research Overview</a>
+
+            <a href="initiatives/">Research Initiatives</a>
+
+          </div>
+
+        </details>
+
+        <a href="publications/">Publications</a>
+
+        <details class="nav-dropdown">
+
+          <summary>Resources</summary>
+
+          <div class="dropdown-menu">
+
+            <a href="standards/">Standards</a>
+
+            <a href="books/">Books</a>
+
+            <a href="newsletter/">Aerospace Quality Brief</a>
+
+            <a href="newsletter/archive/">Newsletter Archive</a>
+
+            <a href="cite/">Cite This Site</a>
+
+          </div>
+
+        </details>
+
+        <details class="nav-dropdown">
+
+          <summary>Collaborate</summary>
+
+          <div class="dropdown-menu">
+
+            <a href="partnerships/">Partnerships</a>
+
+            <a href="contact/">Contact LRI</a>
+
+          </div>
+
+        </details>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <main id="main-content">
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <section class="hero" aria-labelledby="hero-title">
+
+      <div class="hero-image" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+
+        <span class="eyebrow">
+          Science &middot; Engineering &middot; Mission Assurance
+        </span>
+
+        <h1 id="hero-title">
+          Engineering the Quality Foundations of Lunar Exploration
+        </h1>
+
+        <p class="hero-description">
+          Advancing the science of reliable, verifiable,
+          and safe operations beyond Earth.
+        </p>
+
+        <div class="button-row">
+
+          <a href="research/" class="button button-primary">
+
+            Explore Our Research
+
+            <span aria-hidden="true">&rarr;</span>
+
+          </a>
+
+          <a href="publications/" class="button button-outline">
+
+            View Publications
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         OUR MISSION
+    ====================================== -->
+
+    <section class="mission" aria-labelledby="mission-title">
+
+      <div class="container mission-inner">
+
+        <div class="mission-heading">
+
+          <span class="eyebrow">
+            Our Purpose
+          </span>
+
+          <h2 id="mission-title">
+            Our Mission
+          </h2>
+
+        </div>
+
+        <div class="mission-copy">
+
+          <p>
+            The Lunar Research Initiative develops scientific
+            frameworks, engineering methods, and practical tools
+            to strengthen the quality, reliability, verification,
+            and decision assurance of lunar and aerospace operations.
+          </p>
+
+          <a href="about/" class="text-link">
+
+            About the Initiative
+
+            <span aria-hidden="true">&rarr;</span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         OUR RESEARCH
+    ====================================== -->
+
+    <section class="research" aria-labelledby="research-title">
+
+      <div class="container">
+
+        <div class="section-header">
+
+          <span class="eyebrow">
+            Scientific Focus
+          </span>
+
+          <h2 id="research-title">
+            Our Research
+          </h2>
+
+          <p>
+            Connecting quality engineering, systems engineering,
+            reliability science, and decision science to address
+            the unique challenges of operating beyond Earth.
+          </p>
+
+        </div>
+
+        <div class="research-grid">
+
+          <!-- RESEARCH PILLAR 1 -->
+
+          <article class="research-card">
+
+            <div class="research-icon" aria-hidden="true">
+
+              <svg viewBox="0 0 48 48">
+
+                <path d="M24 4 41 11v12c0 10-7 17-17 21C14 40 7 33 7 23V11Z"/>
+
+                <path d="m16 24 6 6 11-13"/>
+
+              </svg>
+
+            </div>
+
+            <h3>
+              Lunar Quality Systems and Mission Assurance
+            </h3>
+
+            <p>
+              Quality architectures, risk management,
+              reliability, and integrated mission assurance
+              frameworks.
+            </p>
+
+            <a href="research/" class="text-link">
+
+              Explore Research
+
+              <span aria-hidden="true">&rarr;</span>
+
+            </a>
+
+          </article>
+
+          <!-- RESEARCH PILLAR 2 -->
+
+          <article class="research-card">
+
+            <div class="research-icon" aria-hidden="true">
+
+              <svg viewBox="0 0 48 48">
+
+                <path d="M11 5h18l9 9v29H11Z"/>
+
+                <path d="M29 5v10h9"/>
+
+                <path d="M17 22h15"/>
+
+                <path d="m17 33 5 5 11-12"/>
+
+              </svg>
+
+            </div>
+
+            <h3>
+              Evidence Integrity and Verification
+            </h3>
+
+            <p>
+              Evidence admissibility, verification validity,
+              critical-to-quality characteristics, and
+              qualification boundaries.
+            </p>
+
+            <a href="research/" class="text-link">
+
+              Explore Research
+
+              <span aria-hidden="true">&rarr;</span>
+
+            </a>
+
+          </article>
+
+          <!-- RESEARCH PILLAR 3 -->
+
+          <article class="research-card">
+
+            <div class="research-icon" aria-hidden="true">
+
+              <svg viewBox="0 0 48 48">
+
+                <circle cx="24" cy="9" r="5"/>
+
+                <circle cx="9" cy="37" r="5"/>
+
+                <circle cx="39" cy="37" r="5"/>
+
+                <circle cx="24" cy="25" r="4"/>
+
+                <path d="M24 14v7"/>
+
+                <path d="m21 28-8 6"/>
+
+                <path d="m27 28 8 6"/>
+
+                <path d="M14 37h20"/>
+
+              </svg>
+
+            </div>
+
+            <h3>
+              Autonomy and Decision Assurance
+            </h3>
+
+            <p>
+              Communication delay, supervisory autonomy,
+              decision authority, and human-system
+              interaction under uncertainty.
+            </p>
+
+            <a href="research/" class="text-link">
+
+              Explore Research
+
+              <span aria-hidden="true">&rarr;</span>
+
+            </a>
+
+          </article>
+
+          <!-- RESEARCH PILLAR 4 -->
+
+          <article class="research-card">
+
+            <div class="research-icon" aria-hidden="true">
+
+              <svg viewBox="0 0 48 48">
+
+                <path d="m24 4 18 10v20L24 44 6 34V14Z"/>
+
+                <path d="m6 14 18 10 18-10"/>
+
+                <path d="M24 24v20"/>
+
+                <path d="m15 9 18 10"/>
+
+              </svg>
+
+            </div>
+
+            <h3>
+              Lunar Manufacturing and Infrastructure
+            </h3>
+
+            <p>
+              Regolith processing, manufacturing qualification,
+              testbed fidelity, process capability, and
+              sustainable infrastructure.
+            </p>
+
+            <a href="research/" class="text-link">
+
+              Explore Research
+
+              <span aria-hidden="true">&rarr;</span>
+
+            </a>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         COLLABORATION
+    ====================================== -->
+
+    <section
+      class="collaboration"
+      aria-labelledby="collaboration-title"
+    >
+
+      <span class="eyebrow">
+        Advancing Lunar Exploration Together
+      </span>
+
+      <h2 id="collaboration-title">
+        Collaborate With LRI
+      </h2>
+
+      <p>
+        Connecting research, engineering, academia,
+        and industry to advance safe, reliable,
+        and sustainable lunar exploration.
+      </p>
+
+      <div class="button-row">
+
+        <a href="partnerships/" class="button button-primary">
+
+          Explore Partnerships
+
+          <span aria-hidden="true">&rarr;</span>
+
+        </a>
+
+        <a href="contact/" class="button button-outline">
+
+          Contact the Initiative
+
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-about">
+
+          <div class="footer-brand">
+
+            <img
+              src="assets/img/LRI%20LOGO.jpeg"
+              alt=""
+              width="55"
+              height="55"
+              loading="lazy"
+            >
+
+            <strong>
+
+              Lunar Research<br>
+              Initiative
+
+            </strong>
+
+          </div>
+
+          <p class="footer-description">
+            Advancing scientific research and engineering
+            methods for quality, reliability, and decision
+            assurance beyond Earth.
+          </p>
+
+        </div>
+
+        <div class="footer-column">
+
+          <h3>Organization</h3>
+
+          <a href="about/">About LRI</a>
+
+          <a href="research/">Research</a>
+
+          <a href="initiatives/">Initiatives</a>
+
+          <a href="partnerships/">Partnerships</a>
+
+        </div>
+
+        <div class="footer-column">
+
+          <h3>Scientific Resources</h3>
+
+          <a href="publications/">Publications</a>
+
+          <a href="standards/">Standards</a>
+
+          <a href="books/">Books</a>
+
+          <a href="cite/">Cite This Site</a>
+
+        </div>
+
+        <div class="footer-column">
+
+          <h3>Connect</h3>
+
+          <a href="contact/">Contact LRI</a>
+
+          <a href="newsletter/">Aerospace Quality Brief</a>
+
+          <a
+            href="https://www.linkedin.com/newsletters/7402028860193796097/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Subscribe on LinkedIn
+          </a>
+
+          <a href="newsletter/archive/">
+            Newsletter Archive
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <p>
+
+          &copy; <span id="copyright-year">2026</span>
+
+          Lunar Research Initiative. All rights reserved.
+
+        </p>
+
+        <p>
+
+          Lunar Quality &middot; Verification &middot; Decision Assurance
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- =====================================
+       NAVIGATION SCRIPT
+  ====================================== -->
+
+  <script>
+
+    const menuToggle =
+      document.getElementById("menu-toggle");
+
+    const navigation =
+      document.getElementById("main-navigation");
+
+    const dropdowns =
+      document.querySelectorAll(".nav-dropdown");
+
+    function closeMobileMenu() {
+
+      navigation.classList.remove("is-open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
+    }
+
+    menuToggle.addEventListener("click", function () {
+
+      const isOpen =
+        navigation.classList.toggle("is-open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+    });
+
+    dropdowns.forEach(function (dropdown) {
+
+      dropdown.addEventListener("toggle", function () {
+
+        if (dropdown.open) {
+
+          dropdowns.forEach(function (otherDropdown) {
+
+            if (otherDropdown !== dropdown) {
+
+              otherDropdown.open = false;
+
+            }
+
+          });
+
+        }
+
+      });
+
+    });
+
+    document.addEventListener("click", function (event) {
+
+      dropdowns.forEach(function (dropdown) {
+
+        if (!dropdown.contains(event.target)) {
+
+          dropdown.open = false;
+
+        }
+
+      });
+
+      if (
+        !navigation.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+
+        closeMobileMenu();
+
+      }
+
+    });
+
+    document.addEventListener("keydown", function (event) {
+
+      if (event.key !== "Escape") {
+
+        return;
+
+      }
+
+      const openDropdown = Array.from(dropdowns)
+        .find(dropdown => dropdown.open);
+
+      if (openDropdown) {
+
+        openDropdown.open = false;
+
+        openDropdown.querySelector("summary").focus();
+
+      } else if (
+        navigation.classList.contains("is-open")
+      ) {
+
+        closeMobileMenu();
+
+        menuToggle.focus();
+
+      }
+
+    });
+
+    window.addEventListener("resize", function () {
+
+      if (window.innerWidth > 900) {
+
+        closeMobileMenu();
+
+      }
+
+    });
+
+    document.getElementById("copyright-year").textContent =
+      new Date().getFullYear();
+
+  </script>
+
+</body>
+
+</html>
